@@ -155,79 +155,54 @@ https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/refs/heads/dev/do
 
 之后智能体会自动读取安装说明并进行插件安装。安装过程中会提示是否要启用一些订阅例如 Claude Code、ChatGPT、Gemini、Copilot、ZAI等，如有的话可以接入，没有则全部选择 No。安装好后关闭终端即可。
 
-接下来打开WSL中 ~\\你的用户名\\.config\\opencode 路径，里面应该有两个文件：opencode.json和oh-my-opencode.json。根据需求可以进行编辑设置。我个人使用 [HONE](https://hone.vvvv.ee/) 作为 Provider，以下设置仅供参考。
+接下来打开WSL中 ~\\你的用户名\\.config\\opencode 路径，里面应该有两个文件：opencode.json和oh-my-opencode.json。根据需求可以进行编辑设置。我个人使用 [HONE](https://hone.vvvv.ee/) 作为 Provider，以下设置仅供参考（注意，我采用的是 jsonc 格式而不是原始的 json 格式）。
 
-opencode.json
-```json
+opencode.jsonc
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": [
-    "oh-my-opencode@3.14.0"
-  ],
-  "model": "hone-claude/claude-opus-4-6",
+  "plugin": ["oh-my-openagent@4.15.0"],
+  "lsp": true,
+  "model": "hone-claude/claude-opus-4-7",
   "provider": {
     "hone-claude": {
       "id": "hone-claude",
       "npm": "@ai-sdk/anthropic",
-      "api": "https://hone.vvvv.ee/v1",
+      "api": "https://hk.nbwcode.top/v1",
       "name": "HONE Claude",
       "options": {
-        "apiKey": "sk-你的密钥"
+        "apiKey": "sk-你的密钥",
       },
       "models": {
-        "claude-opus-4-6": {
-          "id": "claude-opus-4-6",
-          "name": "Claude Opus 4.6",
+        "claude-opus-4-7": {
+          "id": "claude-opus-4-7",
+          "name": "Claude Opus 4.7",
           "attachment": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 5,
-            "output": 25,
-            "cache_read": 0.5,
-            "cache_write": 10
+            "input": ["text", "image"],
+            "output": ["text"],
           },
           "limit": {
-            "context": 200000,
-            "output": 128000
-          }
+            "context": 1000000,
+            "output": 128000,
+          },
         },
-        "claude-sonnet-4-6": {
-          "id": "claude-sonnet-4-6",
-          "name": "Claude Sonnet 4.6",
+        "claude-sonnet-5": {
+          "id": "claude-sonnet-5",
+          "name": "Claude Sonnet 5",
           "attachment": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 3,
-            "output": 15,
-            "cache_read": 0.3,
-            "cache_write": 6
+            "input": ["text", "image"],
+            "output": ["text"],
           },
           "limit": {
-            "context": 200000,
-            "output": 128000
-          }
+            "context": 1000000,
+            "output": 128000,
+          },
         },
         "claude-haiku-4-5": {
           "id": "claude-haiku-4-5-20251001",
@@ -236,92 +211,45 @@ opencode.json
           "reasoning": true,
           "tool_call": true,
           "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.1,
-            "output": 5.5,
-            "cache_read": 0.11,
-            "cache_write": 2.2
+            "input": ["text", "image"],
+            "output": ["text"],
           },
           "limit": {
             "context": 200000,
-            "output": 64000
-          }
-        }
-      }
+            "output": 64000,
+          },
+        },
+      },
     },
     "hone-openai": {
       "id": "hone-openai",
       "npm": "@ai-sdk/openai",
-      "api": "https://hone.vvvv.ee/v1",
+      "api": "https://hk.nbwcode.top/v1",
       "name": "HONE OpenAI",
       "options": {
-        "apiKey": "sk-你的密钥"
+        "apiKey": "sk-你的密钥",
       },
       "models": {
-        "gpt-5.3-codex": {
-          "id": "gpt-5.3-codex",
-          "name": "GPT-5.3 Codex",
+        "gpt-5.5": {
+          "id": "gpt-5.5",
+          "name": "GPT-5.5",
           "attachment": true,
           "reasoning": true,
           "tool_call": true,
           "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 1.75,
-            "output": 14,
-            "cache_read": 0.17
-          },
-          "limit": {
-            "context": 400000,
-            "output": 128000
-          }
-        },
-        "gpt-5.4": {
-          "id": "gpt-5.4",
-          "name": "GPT-5.4",
-          "attachment": true,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "cost": {
-            "input": 2.5,
-            "output": 15,
-            "cache_read": 0.25
+            "input": ["text", "image"],
+            "output": ["text"],
           },
           "limit": {
             "context": 1000000,
-            "output": 128000
-          }
-        }
-      }
-    }
-  }
+            "output": 128000,
+          },
+        },
+      },
+    },
+  },
 }
+
 ```
 
 oh-my-opencode.jsonc
@@ -335,49 +263,50 @@ oh-my-opencode.jsonc
   "agents": {
     // ---- Claude 统治区 (指令遵循) ----
     "sisyphus": {
-      "model": "hone-claude/claude-opus-4-6",
+      "model": "hone-claude/claude-opus-4-7",
       "variant": "max",
-      "ultrawork": { "model": "hone-claude/claude-opus-4-6", "variant": "max" }
+      "ultrawork": { "model": "hone-claude/claude-opus-4-7", "variant": "max" }
     },
     "metis": {
-      "model": "hone-claude/claude-opus-4-6",
-      "variant": "max"
+      "model": "hone-claude/claude-sonnet-5",
     },
 
     // ---- 战略规划与编排区 (双流派) ----
     "prometheus": {
-      "model": "hone-claude/claude-opus-4-6",
+      "model": "hone-claude/claude-opus-4-7",
       "variant": "max"
     },
     "atlas": {
-      "model": "hone-claude/claude-sonnet-4-6",
-      "variant": "max"
+      "model": "hone-claude/claude-sonnet-5",
     },
 
     // ---- 深度编码与核实区 (GPT 统治区) ----
     "hephaestus": {
-      "model": "hone-openai/gpt-5.3-codex",
+      "model": "hone-openai/gpt-5.5",
       "variant": "medium"
     },
     "oracle": {
-      "model": "hone-openai/gpt-5.4",
+      "model": "hone-openai/gpt-5.5",
       "variant": "high"
     },
     "momus": {
-      "model": "hone-openai/gpt-5.4",
-      "variant": "high"
+      "model": "hone-openai/gpt-5.5",
+      "variant": "xhigh"
     },
 
     // ---- 效用与多模态区 ----
     "explore": {
-      "model": "hone-claude/claude-sonnet-4-6"
+      "model": "hone-claude/claude-haiku-4-5"
     },
     "librarian": {
-      "model": "hone-claude/claude-sonnet-4-6"
+      "model": "hone-claude/claude-haiku-4-5"
     },
     "multimodal-looker": {
-      "model": "hone-claude/claude-opus-4-6",
-      "variant": "max"
+      "model": "hone-openai/gpt-5.5",
+      "variant": "medium"
+    },
+    "sisyphus-junior": {
+      "model": "hone-claude/claude-sonnet-5"
     }
   },
 
@@ -387,33 +316,33 @@ oh-my-opencode.jsonc
   // ==========================================
   "categories": {
     "visual-engineering": {
-      "model": "hone-openai/gpt-5.3-codex",
-      "variant": "xhigh"
+      "model": "hone-claude/claude-opus-4-7",
+      "variant": "max"
+    },
+    "artistry": {
+      "model": "hone-claude/claude-opus-4-7",
+      "variant": "max"
     },
     "ultrabrain": {
-      "model": "hone-openai/gpt-5.3-codex",
+      "model": "hone-openai/gpt-5.5",
       "variant": "xhigh"
     },
     "deep": {
-      "model": "hone-openai/gpt-5.3-codex",
+      "model": "hone-openai/gpt-5.5",
       "variant": "medium"
-    },
-    "artistry": {
-      "model": "hone-openai/gpt-5.3-codex",
-      "variant": "xhigh"
     },
     "quick": {
       "model": "hone-claude/claude-haiku-4-5"
     },
-    "unspecified-low": {
-      "model": "hone-claude/claude-sonnet-4-6"
-    },
     "unspecified-high": {
-      "model": "hone-openai/gpt-5.4",
-      "variant": "high"
+      "model": "hone-claude/claude-opus-4-7",
+      "variant": "max"
+    },
+    "unspecified-low": {
+      "model": "hone-claude/claude-sonnet-5"
     },
     "writing": {
-      "model": "hone-claude/claude-sonnet-4-6"
+      "model": "hone-claude/claude-sonnet-5"
     }
   },
 
@@ -459,18 +388,7 @@ oh-my-opencode.jsonc
   "tmux": {
     "enabled": false
   },
-
-  // 实验性特性提升上下文利用率
-  "experimental": {
-    "aggressive_truncation": true,
-    "task_system": true,
-    "dynamic_context_pruning": {
-      "enabled": true,
-      "turn_protection": { "enabled": true, "turns": 3 }
-    }
-  }
 }
-
 ```
 
 之后打开 WezTerm 终端，启动WSL并输入“opencode”，就可以愉快的使用了！
