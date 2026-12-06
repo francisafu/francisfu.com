@@ -1,7 +1,7 @@
 baseURL = 'https://francisfu.com/'
 title = 'CRuffians'
 theme = 'FixIt'
-languageCode = 'zh-CN'
+locale = 'zh-CN'
 languageName = "简体中文"
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
@@ -67,8 +67,9 @@ inline = [
 
 [params]
   description = "The Less You Know, The Further You Go."
-  externalIcon = true
   images = ["icon.png"]
+  [params.link]
+    external_icon = true
   [params.author]
     name = "Francis Fu"
     email = "mail@francisfu.com"
@@ -79,11 +80,13 @@ inline = [
   [params.home]
     [params.home.profile]
       enable = true
-      avatarURL = "/images/icon.png"
+      avatar_url = "/images/icon.png"
       title = "CRuffians"
       subtitle = "The Less You Know, The Further You Go."
       typeit = false
       social = true
+      contribution = false
+      fullscreen = false
   [params.social]
     GitHub = "https://github.com/francisafu"
     Email = "mail@francisfu.com"
